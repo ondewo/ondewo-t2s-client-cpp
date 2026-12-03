@@ -11,7 +11,8 @@
 #      never as `make release $(info)` / `make release NAME=<value>`
 #   4. no secret after a credential flag (--token, --api-key, --password, -k, -p) or in an
 #      Authorization header on a command line
-#   5. no `${{ secrets.X }}` inside a workflow `run:` script (it belongs in `env:`)
+#   5. no workflow reads a repository secret (`${{ secrets.X }}`): every release runs on the
+#      releasing machine with the token from devops-accounts, and GitHub stores no credential
 #
 # Product-agnostic, so the file is copied verbatim between the ONDEWO C++ clients. Registered
 # with CTest by tests/CMakeLists.txt; run by hand as:
@@ -68,22 +69,12 @@ perl -e '
 
   for my $wf (@ARGV) {
     open(my $fh, "<", $wf) or die "$wf: $!";
-    my ($run_indent, $n) = (-1, 0);
+    my $n = 0;
     while (my $line = <$fh>) {
       chomp $line;
       $n++;
-      my ($indent) = $line =~ /^( *)/;
-      $indent = length $indent;
-      if ($run_indent >= 0 && $line =~ /\S/ && $indent <= $run_indent) { $run_indent = -1; }
-      if ($line =~ /^( *)(?:- )?run:(.*)$/) {
-        my ($key_indent, $rest) = (length $1, $2);
-        fail("$wf:$n: a secret is interpolated into a run: script (move it to env:): $line")
-          if $rest =~ /\$\{\{\s*secrets\./;
-        $run_indent = $key_indent;
-        next;
-      }
-      fail("$wf:$n: a secret is interpolated into a run: script (move it to env:): $line")
-        if $run_indent >= 0 && $line =~ /\$\{\{\s*secrets\./;
+      fail("$wf:$n: a workflow reads a repository secret - releases run locally and GitHub stores no credential: $line")
+        if $line =~ /\$\{\{\s*secrets\./;
     }
     close $fh;
   }
