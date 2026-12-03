@@ -229,6 +229,9 @@ extern VoiceSettingsDefaultTypeInternal _VoiceSettings_default_instance_;
 class Wiener;
 struct WienerDefaultTypeInternal;
 extern WienerDefaultTypeInternal _Wiener_default_instance_;
+class WordTiming;
+struct WordTimingDefaultTypeInternal;
+extern WordTimingDefaultTypeInternal _WordTiming_default_instance_;
 }  // namespace t2s
 }  // namespace ondewo
 PROTOBUF_NAMESPACE_OPEN
@@ -292,6 +295,7 @@ template<> ::ondewo::t2s::VitsTriton* Arena::CreateMaybeMessage<::ondewo::t2s::V
 template<> ::ondewo::t2s::VoiceCloningRequest* Arena::CreateMaybeMessage<::ondewo::t2s::VoiceCloningRequest>(Arena*);
 template<> ::ondewo::t2s::VoiceSettings* Arena::CreateMaybeMessage<::ondewo::t2s::VoiceSettings>(Arena*);
 template<> ::ondewo::t2s::Wiener* Arena::CreateMaybeMessage<::ondewo::t2s::Wiener>(Arena*);
+template<> ::ondewo::t2s::WordTiming* Arena::CreateMaybeMessage<::ondewo::t2s::WordTiming>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace ondewo {
 namespace t2s {
@@ -2582,6 +2586,7 @@ class StreamingSynthesizeResponse final :
   // accessors -------------------------------------------------------
 
   enum : int {
+    kWordTimingsFieldNumber = 11,
     kAudioUuidFieldNumber = 1,
     kAudioFieldNumber = 2,
     kTextFieldNumber = 5,
@@ -2590,7 +2595,27 @@ class StreamingSynthesizeResponse final :
     kGenerationTimeFieldNumber = 3,
     kAudioLengthFieldNumber = 4,
     kSampleRateFieldNumber = 8,
+    kTextStartCharFieldNumber = 9,
+    kTextEndCharFieldNumber = 10,
   };
+  // repeated .ondewo.t2s.WordTiming word_timings = 11;
+  int word_timings_size() const;
+  private:
+  int _internal_word_timings_size() const;
+  public:
+  void clear_word_timings();
+  ::ondewo::t2s::WordTiming* mutable_word_timings(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::t2s::WordTiming >*
+      mutable_word_timings();
+  private:
+  const ::ondewo::t2s::WordTiming& _internal_word_timings(int index) const;
+  ::ondewo::t2s::WordTiming* _internal_add_word_timings();
+  public:
+  const ::ondewo::t2s::WordTiming& word_timings(int index) const;
+  ::ondewo::t2s::WordTiming* add_word_timings();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::t2s::WordTiming >&
+      word_timings() const;
+
   // string audio_uuid = 1;
   void clear_audio_uuid();
   const std::string& audio_uuid() const;
@@ -2692,6 +2717,32 @@ class StreamingSynthesizeResponse final :
   void _internal_set_sample_rate(float value);
   public:
 
+  // optional int32 text_start_char = 9;
+  bool has_text_start_char() const;
+  private:
+  bool _internal_has_text_start_char() const;
+  public:
+  void clear_text_start_char();
+  int32_t text_start_char() const;
+  void set_text_start_char(int32_t value);
+  private:
+  int32_t _internal_text_start_char() const;
+  void _internal_set_text_start_char(int32_t value);
+  public:
+
+  // optional int32 text_end_char = 10;
+  bool has_text_end_char() const;
+  private:
+  bool _internal_has_text_end_char() const;
+  public:
+  void clear_text_end_char();
+  int32_t text_end_char() const;
+  void set_text_end_char(int32_t value);
+  private:
+  int32_t _internal_text_end_char() const;
+  void _internal_set_text_end_char(int32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:ondewo.t2s.StreamingSynthesizeResponse)
  private:
   class _Internal;
@@ -2700,6 +2751,9 @@ class StreamingSynthesizeResponse final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::t2s::WordTiming > word_timings_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr audio_uuid_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr audio_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr text_;
@@ -2708,7 +2762,214 @@ class StreamingSynthesizeResponse final :
     float generation_time_;
     float audio_length_;
     float sample_rate_;
+    int32_t text_start_char_;
+    int32_t text_end_char_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2ft2s_2ftext_2dto_2dspeech_2eproto;
+};
+// -------------------------------------------------------------------
+
+class WordTiming final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.t2s.WordTiming) */ {
+ public:
+  inline WordTiming() : WordTiming(nullptr) {}
+  ~WordTiming() override;
+  explicit PROTOBUF_CONSTEXPR WordTiming(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  WordTiming(const WordTiming& from);
+  WordTiming(WordTiming&& from) noexcept
+    : WordTiming() {
+    *this = ::std::move(from);
+  }
+
+  inline WordTiming& operator=(const WordTiming& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline WordTiming& operator=(WordTiming&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const WordTiming& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const WordTiming* internal_default_instance() {
+    return reinterpret_cast<const WordTiming*>(
+               &_WordTiming_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    11;
+
+  friend void swap(WordTiming& a, WordTiming& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(WordTiming* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(WordTiming* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  WordTiming* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<WordTiming>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const WordTiming& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const WordTiming& from) {
+    WordTiming::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(WordTiming* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.t2s.WordTiming";
+  }
+  protected:
+  explicit WordTiming(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kWordFieldNumber = 1,
+    kStartTimeInSFieldNumber = 2,
+    kEndTimeInSFieldNumber = 3,
+    kTextStartCharFieldNumber = 4,
+    kTextEndCharFieldNumber = 5,
+  };
+  // string word = 1;
+  void clear_word();
+  const std::string& word() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_word(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_word();
+  PROTOBUF_NODISCARD std::string* release_word();
+  void set_allocated_word(std::string* word);
+  private:
+  const std::string& _internal_word() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_word(const std::string& value);
+  std::string* _internal_mutable_word();
+  public:
+
+  // float start_time_in_s = 2;
+  void clear_start_time_in_s();
+  float start_time_in_s() const;
+  void set_start_time_in_s(float value);
+  private:
+  float _internal_start_time_in_s() const;
+  void _internal_set_start_time_in_s(float value);
+  public:
+
+  // float end_time_in_s = 3;
+  void clear_end_time_in_s();
+  float end_time_in_s() const;
+  void set_end_time_in_s(float value);
+  private:
+  float _internal_end_time_in_s() const;
+  void _internal_set_end_time_in_s(float value);
+  public:
+
+  // optional int32 text_start_char = 4;
+  bool has_text_start_char() const;
+  private:
+  bool _internal_has_text_start_char() const;
+  public:
+  void clear_text_start_char();
+  int32_t text_start_char() const;
+  void set_text_start_char(int32_t value);
+  private:
+  int32_t _internal_text_start_char() const;
+  void _internal_set_text_start_char(int32_t value);
+  public:
+
+  // optional int32 text_end_char = 5;
+  bool has_text_end_char() const;
+  private:
+  bool _internal_has_text_end_char() const;
+  public:
+  void clear_text_end_char();
+  int32_t text_end_char() const;
+  void set_text_end_char(int32_t value);
+  private:
+  int32_t _internal_text_end_char() const;
+  void _internal_set_text_end_char(int32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:ondewo.t2s.WordTiming)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr word_;
+    float start_time_in_s_;
+    float end_time_in_s_;
+    int32_t text_start_char_;
+    int32_t text_end_char_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_ondewo_2ft2s_2ftext_2dto_2dspeech_2eproto;
@@ -2763,7 +3024,7 @@ class NormalizeTextRequest final :
                &_NormalizeTextRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(NormalizeTextRequest& a, NormalizeTextRequest& b) {
     a.Swap(&b);
@@ -2932,7 +3193,7 @@ class NormalizeTextResponse final :
                &_NormalizeTextResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(NormalizeTextResponse& a, NormalizeTextResponse& b) {
     a.Swap(&b);
@@ -3085,7 +3346,7 @@ class T2SGetServiceInfoResponse final :
                &_T2SGetServiceInfoResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(T2SGetServiceInfoResponse& a, T2SGetServiceInfoResponse& b) {
     a.Swap(&b);
@@ -3238,7 +3499,7 @@ class ListT2sPipelinesRequest final :
                &_ListT2sPipelinesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    15;
 
   friend void swap(ListT2sPipelinesRequest& a, ListT2sPipelinesRequest& b) {
     a.Swap(&b);
@@ -3505,7 +3766,7 @@ class ListT2sPipelinesResponse final :
                &_ListT2sPipelinesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(ListT2sPipelinesResponse& a, ListT2sPipelinesResponse& b) {
     a.Swap(&b);
@@ -3662,7 +3923,7 @@ class ListT2sLanguagesRequest final :
                &_ListT2sLanguagesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(ListT2sLanguagesRequest& a, ListT2sLanguagesRequest& b) {
     a.Swap(&b);
@@ -3903,7 +4164,7 @@ class ListT2sLanguagesResponse final :
                &_ListT2sLanguagesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(ListT2sLanguagesResponse& a, ListT2sLanguagesResponse& b) {
     a.Swap(&b);
@@ -4066,7 +4327,7 @@ class ListT2sDomainsRequest final :
                &_ListT2sDomainsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    19;
 
   friend void swap(ListT2sDomainsRequest& a, ListT2sDomainsRequest& b) {
     a.Swap(&b);
@@ -4307,7 +4568,7 @@ class ListT2sDomainsResponse final :
                &_ListT2sDomainsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    20;
 
   friend void swap(ListT2sDomainsResponse& a, ListT2sDomainsResponse& b) {
     a.Swap(&b);
@@ -4470,7 +4731,7 @@ class ListT2sNormalizationPipelinesRequest final :
                &_ListT2sNormalizationPipelinesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    21;
 
   friend void swap(ListT2sNormalizationPipelinesRequest& a, ListT2sNormalizationPipelinesRequest& b) {
     a.Swap(&b);
@@ -4623,7 +4884,7 @@ class ListT2sNormalizationPipelinesResponse final :
                &_ListT2sNormalizationPipelinesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    22;
 
   friend void swap(ListT2sNormalizationPipelinesResponse& a, ListT2sNormalizationPipelinesResponse& b) {
     a.Swap(&b);
@@ -4786,7 +5047,7 @@ class T2sPipelineId final :
                &_T2sPipelineId_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    23;
 
   friend void swap(T2sPipelineId& a, T2sPipelineId& b) {
     a.Swap(&b);
@@ -4939,7 +5200,7 @@ class Text2SpeechConfig final :
                &_Text2SpeechConfig_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    24;
 
   friend void swap(Text2SpeechConfig& a, Text2SpeechConfig& b) {
     a.Swap(&b);
@@ -5183,7 +5444,7 @@ class T2SDescription final :
                &_T2SDescription_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    25;
 
   friend void swap(T2SDescription& a, T2SDescription& b) {
     a.Swap(&b);
@@ -5416,7 +5677,7 @@ class T2SInference final :
                &_T2SInference_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    26;
 
   friend void swap(T2SInference& a, T2SInference& b) {
     a.Swap(&b);
@@ -5629,7 +5890,7 @@ class CompositeInference final :
                &_CompositeInference_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    27;
 
   friend void swap(CompositeInference& a, CompositeInference& b) {
     a.Swap(&b);
@@ -5806,7 +6067,7 @@ class SingleInference final :
                &_SingleInference_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    28;
 
   friend void swap(SingleInference& a, SingleInference& b) {
     a.Swap(&b);
@@ -5963,7 +6224,7 @@ class Text2Mel final :
                &_Text2Mel_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    29;
 
   friend void swap(Text2Mel& a, Text2Mel& b) {
     a.Swap(&b);
@@ -6156,7 +6417,7 @@ class Text2Audio final :
                &_Text2Audio_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    30;
 
   friend void swap(Text2Audio& a, Text2Audio& b) {
     a.Swap(&b);
@@ -6469,7 +6730,7 @@ class GlowTTS final :
                &_GlowTTS_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    31;
 
   friend void swap(GlowTTS& a, GlowTTS& b) {
     a.Swap(&b);
@@ -6708,7 +6969,7 @@ class GlowTTSTriton final :
                &_GlowTTSTriton_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    32;
 
   friend void swap(GlowTTSTriton& a, GlowTTSTriton& b) {
     a.Swap(&b);
@@ -6974,7 +7235,7 @@ class Vits final :
                &_Vits_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    33;
 
   friend void swap(Vits& a, Vits& b) {
     a.Swap(&b);
@@ -7213,7 +7474,7 @@ class VitsTriton final :
                &_VitsTriton_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    34;
 
   friend void swap(VitsTriton& a, VitsTriton& b) {
     a.Swap(&b);
@@ -7479,7 +7740,7 @@ class T2sCloudServiceElevenLabs final :
                &_T2sCloudServiceElevenLabs_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    35;
 
   friend void swap(T2sCloudServiceElevenLabs& a, T2sCloudServiceElevenLabs& b) {
     a.Swap(&b);
@@ -7700,7 +7961,7 @@ class VoiceSettings final :
                &_VoiceSettings_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    36;
 
   friend void swap(VoiceSettings& a, VoiceSettings& b) {
     a.Swap(&b);
@@ -7881,7 +8142,7 @@ class T2sCloudServiceAmazon final :
                &_T2sCloudServiceAmazon_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    37;
 
   friend void swap(T2sCloudServiceAmazon& a, T2sCloudServiceAmazon& b) {
     a.Swap(&b);
@@ -8050,7 +8311,7 @@ class T2sCloudServiceGoogle final :
                &_T2sCloudServiceGoogle_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    38;
 
   friend void swap(T2sCloudServiceGoogle& a, T2sCloudServiceGoogle& b) {
     a.Swap(&b);
@@ -8252,7 +8513,7 @@ class T2sCloudServiceMicrosoft final :
                &_T2sCloudServiceMicrosoft_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    39;
 
   friend void swap(T2sCloudServiceMicrosoft& a, T2sCloudServiceMicrosoft& b) {
     a.Swap(&b);
@@ -8416,7 +8677,7 @@ class Qwen3TtsCustomVoice final :
                &_Qwen3TtsCustomVoice_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    40;
 
   friend void swap(Qwen3TtsCustomVoice& a, Qwen3TtsCustomVoice& b) {
     a.Swap(&b);
@@ -8649,7 +8910,7 @@ class Qwen3TtsBase final :
                &_Qwen3TtsBase_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    41;
 
   friend void swap(Qwen3TtsBase& a, Qwen3TtsBase& b) {
     a.Swap(&b);
@@ -8882,7 +9143,7 @@ class Mel2Audio final :
                &_Mel2Audio_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    42;
 
   friend void swap(Mel2Audio& a, Mel2Audio& b) {
     a.Swap(&b);
@@ -9095,7 +9356,7 @@ class HiFiGan final :
                &_HiFiGan_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    43;
 
   friend void swap(HiFiGan& a, HiFiGan& b) {
     a.Swap(&b);
@@ -9286,7 +9547,7 @@ class HiFiGanTriton final :
                &_HiFiGanTriton_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    44;
 
   friend void swap(HiFiGanTriton& a, HiFiGanTriton& b) {
     a.Swap(&b);
@@ -9482,7 +9743,7 @@ class MbMelganTriton final :
                &_MbMelganTriton_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    45;
 
   friend void swap(MbMelganTriton& a, MbMelganTriton& b) {
     a.Swap(&b);
@@ -9694,7 +9955,7 @@ class Caching final :
                &_Caching_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    46;
 
   friend void swap(Caching& a, Caching& b) {
     a.Swap(&b);
@@ -9902,7 +10163,7 @@ class T2SNormalization final :
                &_T2SNormalization_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    47;
 
   friend void swap(T2SNormalization& a, T2SNormalization& b) {
     a.Swap(&b);
@@ -10181,7 +10442,7 @@ class Postprocessing final :
                &_Postprocessing_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    48;
 
   friend void swap(Postprocessing& a, Postprocessing& b) {
     a.Swap(&b);
@@ -10415,7 +10676,7 @@ class Logmnse final :
                &_Logmnse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    49;
 
   friend void swap(Logmnse& a, Logmnse& b) {
     a.Swap(&b);
@@ -10585,7 +10846,7 @@ class Wiener final :
                &_Wiener_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    50;
 
   friend void swap(Wiener& a, Wiener& b) {
     a.Swap(&b);
@@ -10777,7 +11038,7 @@ class Apodization final :
                &_Apodization_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    51;
 
   friend void swap(Apodization& a, Apodization& b) {
     a.Swap(&b);
@@ -10925,7 +11186,7 @@ class T2SCustomLengthScales final :
                &_T2SCustomLengthScales_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    52;
 
   friend void swap(T2SCustomLengthScales& a, T2SCustomLengthScales& b) {
     a.Swap(&b);
@@ -11150,7 +11411,7 @@ class PhonemizerId final :
                &_PhonemizerId_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    53;
 
   friend void swap(PhonemizerId& a, PhonemizerId& b) {
     a.Swap(&b);
@@ -11303,7 +11564,7 @@ class CustomPhonemizerProto final :
                &_CustomPhonemizerProto_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    54;
 
   friend void swap(CustomPhonemizerProto& a, CustomPhonemizerProto& b) {
     a.Swap(&b);
@@ -11476,7 +11737,7 @@ class Map final :
                &_Map_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    54;
+    55;
 
   friend void swap(Map& a, Map& b) {
     a.Swap(&b);
@@ -11645,7 +11906,7 @@ class ListCustomPhonemizerResponse final :
                &_ListCustomPhonemizerResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    56;
 
   friend void swap(ListCustomPhonemizerResponse& a, ListCustomPhonemizerResponse& b) {
     a.Swap(&b);
@@ -11802,7 +12063,7 @@ class ListCustomPhonemizerRequest final :
                &_ListCustomPhonemizerRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    57;
 
   friend void swap(ListCustomPhonemizerRequest& a, ListCustomPhonemizerRequest& b) {
     a.Swap(&b);
@@ -11965,7 +12226,7 @@ class UpdateCustomPhonemizerRequest final :
                &_UpdateCustomPhonemizerRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    58;
 
   friend void swap(UpdateCustomPhonemizerRequest& a, UpdateCustomPhonemizerRequest& b) {
     a.Swap(&b);
@@ -12181,7 +12442,7 @@ class CreateCustomPhonemizerRequest final :
                &_CreateCustomPhonemizerRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    59;
 
   friend void swap(CreateCustomPhonemizerRequest& a, CreateCustomPhonemizerRequest& b) {
     a.Swap(&b);
@@ -12354,7 +12615,7 @@ class VoiceCloningRequest final :
                &_VoiceCloningRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    60;
 
   friend void swap(VoiceCloningRequest& a, VoiceCloningRequest& b) {
     a.Swap(&b);
@@ -14857,6 +15118,252 @@ inline void StreamingSynthesizeResponse::_internal_set_sample_rate(float value) 
 inline void StreamingSynthesizeResponse::set_sample_rate(float value) {
   _internal_set_sample_rate(value);
   // @@protoc_insertion_point(field_set:ondewo.t2s.StreamingSynthesizeResponse.sample_rate)
+}
+
+// optional int32 text_start_char = 9;
+inline bool StreamingSynthesizeResponse::_internal_has_text_start_char() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool StreamingSynthesizeResponse::has_text_start_char() const {
+  return _internal_has_text_start_char();
+}
+inline void StreamingSynthesizeResponse::clear_text_start_char() {
+  _impl_.text_start_char_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline int32_t StreamingSynthesizeResponse::_internal_text_start_char() const {
+  return _impl_.text_start_char_;
+}
+inline int32_t StreamingSynthesizeResponse::text_start_char() const {
+  // @@protoc_insertion_point(field_get:ondewo.t2s.StreamingSynthesizeResponse.text_start_char)
+  return _internal_text_start_char();
+}
+inline void StreamingSynthesizeResponse::_internal_set_text_start_char(int32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.text_start_char_ = value;
+}
+inline void StreamingSynthesizeResponse::set_text_start_char(int32_t value) {
+  _internal_set_text_start_char(value);
+  // @@protoc_insertion_point(field_set:ondewo.t2s.StreamingSynthesizeResponse.text_start_char)
+}
+
+// optional int32 text_end_char = 10;
+inline bool StreamingSynthesizeResponse::_internal_has_text_end_char() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool StreamingSynthesizeResponse::has_text_end_char() const {
+  return _internal_has_text_end_char();
+}
+inline void StreamingSynthesizeResponse::clear_text_end_char() {
+  _impl_.text_end_char_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline int32_t StreamingSynthesizeResponse::_internal_text_end_char() const {
+  return _impl_.text_end_char_;
+}
+inline int32_t StreamingSynthesizeResponse::text_end_char() const {
+  // @@protoc_insertion_point(field_get:ondewo.t2s.StreamingSynthesizeResponse.text_end_char)
+  return _internal_text_end_char();
+}
+inline void StreamingSynthesizeResponse::_internal_set_text_end_char(int32_t value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.text_end_char_ = value;
+}
+inline void StreamingSynthesizeResponse::set_text_end_char(int32_t value) {
+  _internal_set_text_end_char(value);
+  // @@protoc_insertion_point(field_set:ondewo.t2s.StreamingSynthesizeResponse.text_end_char)
+}
+
+// repeated .ondewo.t2s.WordTiming word_timings = 11;
+inline int StreamingSynthesizeResponse::_internal_word_timings_size() const {
+  return _impl_.word_timings_.size();
+}
+inline int StreamingSynthesizeResponse::word_timings_size() const {
+  return _internal_word_timings_size();
+}
+inline void StreamingSynthesizeResponse::clear_word_timings() {
+  _impl_.word_timings_.Clear();
+}
+inline ::ondewo::t2s::WordTiming* StreamingSynthesizeResponse::mutable_word_timings(int index) {
+  // @@protoc_insertion_point(field_mutable:ondewo.t2s.StreamingSynthesizeResponse.word_timings)
+  return _impl_.word_timings_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::t2s::WordTiming >*
+StreamingSynthesizeResponse::mutable_word_timings() {
+  // @@protoc_insertion_point(field_mutable_list:ondewo.t2s.StreamingSynthesizeResponse.word_timings)
+  return &_impl_.word_timings_;
+}
+inline const ::ondewo::t2s::WordTiming& StreamingSynthesizeResponse::_internal_word_timings(int index) const {
+  return _impl_.word_timings_.Get(index);
+}
+inline const ::ondewo::t2s::WordTiming& StreamingSynthesizeResponse::word_timings(int index) const {
+  // @@protoc_insertion_point(field_get:ondewo.t2s.StreamingSynthesizeResponse.word_timings)
+  return _internal_word_timings(index);
+}
+inline ::ondewo::t2s::WordTiming* StreamingSynthesizeResponse::_internal_add_word_timings() {
+  return _impl_.word_timings_.Add();
+}
+inline ::ondewo::t2s::WordTiming* StreamingSynthesizeResponse::add_word_timings() {
+  ::ondewo::t2s::WordTiming* _add = _internal_add_word_timings();
+  // @@protoc_insertion_point(field_add:ondewo.t2s.StreamingSynthesizeResponse.word_timings)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::t2s::WordTiming >&
+StreamingSynthesizeResponse::word_timings() const {
+  // @@protoc_insertion_point(field_list:ondewo.t2s.StreamingSynthesizeResponse.word_timings)
+  return _impl_.word_timings_;
+}
+
+// -------------------------------------------------------------------
+
+// WordTiming
+
+// string word = 1;
+inline void WordTiming::clear_word() {
+  _impl_.word_.ClearToEmpty();
+}
+inline const std::string& WordTiming::word() const {
+  // @@protoc_insertion_point(field_get:ondewo.t2s.WordTiming.word)
+  return _internal_word();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void WordTiming::set_word(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.word_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.t2s.WordTiming.word)
+}
+inline std::string* WordTiming::mutable_word() {
+  std::string* _s = _internal_mutable_word();
+  // @@protoc_insertion_point(field_mutable:ondewo.t2s.WordTiming.word)
+  return _s;
+}
+inline const std::string& WordTiming::_internal_word() const {
+  return _impl_.word_.Get();
+}
+inline void WordTiming::_internal_set_word(const std::string& value) {
+  
+  _impl_.word_.Set(value, GetArenaForAllocation());
+}
+inline std::string* WordTiming::_internal_mutable_word() {
+  
+  return _impl_.word_.Mutable(GetArenaForAllocation());
+}
+inline std::string* WordTiming::release_word() {
+  // @@protoc_insertion_point(field_release:ondewo.t2s.WordTiming.word)
+  return _impl_.word_.Release();
+}
+inline void WordTiming::set_allocated_word(std::string* word) {
+  if (word != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.word_.SetAllocated(word, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.word_.IsDefault()) {
+    _impl_.word_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.t2s.WordTiming.word)
+}
+
+// float start_time_in_s = 2;
+inline void WordTiming::clear_start_time_in_s() {
+  _impl_.start_time_in_s_ = 0;
+}
+inline float WordTiming::_internal_start_time_in_s() const {
+  return _impl_.start_time_in_s_;
+}
+inline float WordTiming::start_time_in_s() const {
+  // @@protoc_insertion_point(field_get:ondewo.t2s.WordTiming.start_time_in_s)
+  return _internal_start_time_in_s();
+}
+inline void WordTiming::_internal_set_start_time_in_s(float value) {
+  
+  _impl_.start_time_in_s_ = value;
+}
+inline void WordTiming::set_start_time_in_s(float value) {
+  _internal_set_start_time_in_s(value);
+  // @@protoc_insertion_point(field_set:ondewo.t2s.WordTiming.start_time_in_s)
+}
+
+// float end_time_in_s = 3;
+inline void WordTiming::clear_end_time_in_s() {
+  _impl_.end_time_in_s_ = 0;
+}
+inline float WordTiming::_internal_end_time_in_s() const {
+  return _impl_.end_time_in_s_;
+}
+inline float WordTiming::end_time_in_s() const {
+  // @@protoc_insertion_point(field_get:ondewo.t2s.WordTiming.end_time_in_s)
+  return _internal_end_time_in_s();
+}
+inline void WordTiming::_internal_set_end_time_in_s(float value) {
+  
+  _impl_.end_time_in_s_ = value;
+}
+inline void WordTiming::set_end_time_in_s(float value) {
+  _internal_set_end_time_in_s(value);
+  // @@protoc_insertion_point(field_set:ondewo.t2s.WordTiming.end_time_in_s)
+}
+
+// optional int32 text_start_char = 4;
+inline bool WordTiming::_internal_has_text_start_char() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool WordTiming::has_text_start_char() const {
+  return _internal_has_text_start_char();
+}
+inline void WordTiming::clear_text_start_char() {
+  _impl_.text_start_char_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline int32_t WordTiming::_internal_text_start_char() const {
+  return _impl_.text_start_char_;
+}
+inline int32_t WordTiming::text_start_char() const {
+  // @@protoc_insertion_point(field_get:ondewo.t2s.WordTiming.text_start_char)
+  return _internal_text_start_char();
+}
+inline void WordTiming::_internal_set_text_start_char(int32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.text_start_char_ = value;
+}
+inline void WordTiming::set_text_start_char(int32_t value) {
+  _internal_set_text_start_char(value);
+  // @@protoc_insertion_point(field_set:ondewo.t2s.WordTiming.text_start_char)
+}
+
+// optional int32 text_end_char = 5;
+inline bool WordTiming::_internal_has_text_end_char() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool WordTiming::has_text_end_char() const {
+  return _internal_has_text_end_char();
+}
+inline void WordTiming::clear_text_end_char() {
+  _impl_.text_end_char_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline int32_t WordTiming::_internal_text_end_char() const {
+  return _impl_.text_end_char_;
+}
+inline int32_t WordTiming::text_end_char() const {
+  // @@protoc_insertion_point(field_get:ondewo.t2s.WordTiming.text_end_char)
+  return _internal_text_end_char();
+}
+inline void WordTiming::_internal_set_text_end_char(int32_t value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.text_end_char_ = value;
+}
+inline void WordTiming::set_text_end_char(int32_t value) {
+  _internal_set_text_end_char(value);
+  // @@protoc_insertion_point(field_set:ondewo.t2s.WordTiming.text_end_char)
 }
 
 // -------------------------------------------------------------------
@@ -24367,6 +24874,8 @@ inline void VoiceCloningRequest::set_allocated_model_name(std::string* model_nam
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

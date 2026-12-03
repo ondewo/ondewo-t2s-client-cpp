@@ -2,6 +2,14 @@
 
 *****************
 
+## Release ONDEWO T2S C++ Client 6.8.0
+
+### Improvements
+
+* Tracking API Version [6.8.0](https://github.com/ondewo/ondewo-t2s-api/releases/tag/6.8.0) ( [Documentation](https://ondewo.github.io/ondewo-t2s-api/) )
+
+*****************
+
 ## Release ONDEWO T2S C++ Client 6.7.1
 
 ### New Features
